@@ -1,0 +1,28 @@
+- section: はじめに
+  icon: "👋"
+  pages:
+    - { title: はじめに（最初の記録まで）, url: /getting-started.html }
+- section: 残す
+  icon: "✍️"
+  pages:
+    - { title: 気になったものを記録する, url: /features/record.html }
+    - { title: 写真や動画をつける・整える, url: /features/photos-videos.html }
+    - { title: タグで整理する, url: /features/tags.html }
+- section: 見返す
+  icon: "📖"
+  pages:
+    - { title: ホームで見返す・絞り込む, url: /features/timeline.html }
+    - { title: 記録をくわしく見る・直す・消す, url: /features/detail.html }
+    - { title: 記録をさがす, url: /features/search.html }
+- section: 振り返る
+  icon: "🎞️"
+  pages:
+    - { title: 月ごとのレポート, url: /features/report.html }
+    - { title: Vlogで振り返る, url: /features/vlog.html }
+    - { title: タイムマシーン, url: /features/time-machine.html }
+- section: そのほか
+  icon: "⚙️"
+  pages:
+    - { title: サブスクリプション, url: /features/subscription.html }
+    - { title: 設定, url: /features/settings.html }
+    - { title: よくある質問, url: /faq.html }

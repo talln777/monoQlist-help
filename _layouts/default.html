@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.url == "/" %}{{ site.title }}{% else %}{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}{% endif %}</title>
+  <meta name="description" content="{{ site.description }}">
+  <link rel="stylesheet" href="{{ '/assets/css/help.css' | relative_url }}">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <svg class="brand-mark" viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M20 4 C9 4 4 12 4 20 C4 29 11 36 20 36 C29 36 36 30 35 21" fill="none" stroke="#9C6B3E" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="20" cy="20" r="3.2" fill="#C77B3F"/>
+      </svg>
+      <span class="brand-name">mono<span class="q">Q</span>list</span>
+      <span class="brand-sub">ヘルプ</span>
+    </a>
+    <button class="menu-toggle" aria-label="メニューを開く" onclick="document.body.classList.toggle('nav-open')">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div class="layout">
+    <nav class="sidebar" aria-label="ヘルプの目次">
+      <a class="nav-home{% if page.url == '/' %} is-current{% endif %}" href="{{ '/' | relative_url }}">🏠 ヘルプのトップ</a>
+      {% for group in site.data.nav %}
+      <div class="nav-group">
+        <p class="nav-section">{{ group.icon }} {{ group.section }}</p>
+        <ul>
+          {% for item in group.pages %}
+          <li><a href="{{ item.url | relative_url }}"{% if page.url == item.url %} class="is-current"{% endif %}>{{ item.title }}</a></li>
+          {% endfor %}
+        </ul>
+      </div>
+      {% endfor %}
+    </nav>
+
+    <main class="content{% if page.url == '/' %} is-home{% endif %}">
+      {{ content }}
+
+      {% unless page.url == '/' %}
+      {% assign found = false %}{% assign has_next = false %}{% assign prev = nil %}{% assign last = nil %}
+      {% for group in site.data.nav %}{% for item in group.pages %}
+        {% if found and has_next == false %}{% assign next = item %}{% assign has_next = true %}{% endif %}
+        {% if item.url == page.url %}{% assign prev = last %}{% assign found = true %}{% endif %}
+        {% assign last = item %}
+      {% endfor %}{% endfor %}
+      {% if found %}
+      <nav class="pager" aria-label="前後のページ">
+        {% if prev %}<a class="pager-prev" href="{{ prev.url | relative_url }}"><small>前へ</small>{{ prev.title }}</a>{% else %}<span></span>{% endif %}
+        {% if has_next %}<a class="pager-next" href="{{ next.url | relative_url }}"><small>次へ</small>{{ next.title }}</a>{% endif %}
+      </nav>
+      {% endif %}
+      {% endunless %}
+    </main>
+  </div>
+
+  <footer class="site-footer">
+    <p>© b-room ・ <a href="{{ '/' | relative_url }}">ヘルプのトップへ</a></p>
+  </footer>
+</body>
+</html>
