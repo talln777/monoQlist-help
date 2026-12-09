@@ -60,5 +60,15 @@
   <footer class="site-footer">
     <p>© b-room ・ <a href="{{ '/' | relative_url }}">ヘルプのトップへ</a></p>
   </footer>
+  <script>
+    // 3列以上の表は、スマホのカード表示で各項目に見出しを付ける
+    document.querySelectorAll('.content table').forEach(function (t) {
+      var heads = Array.prototype.map.call(t.querySelectorAll('thead th'), function (th) { return th.textContent.trim(); });
+      if (heads.length < 3) return;
+      t.querySelectorAll('tbody tr').forEach(function (tr) {
+        Array.prototype.forEach.call(tr.children, function (td, i) { if (i > 0 && heads[i]) td.setAttribute('data-label', heads[i]); });
+      });
+    });
+  </script>
 </body>
 </html>
